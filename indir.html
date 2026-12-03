@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0A1A">
+<title>Uygulama İndir · MTKNetwork</title>
+<link rel="icon" href="favicon.ico">
+<style>
+@font-face{font-family:"Manrope";font-weight:400;src:url("font/manrope_regular.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Manrope";font-weight:600;src:url("font/manrope_semibold.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Manrope";font-weight:700;src:url("font/manrope_bold.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Manrope";font-weight:800;src:url("font/manrope_extrabold.ttf") format("truetype");font-display:swap}
+:root{
+  --bg:#0B0A1A; --card:#151330; --line:#2a2650; --text:#f2f1ff; --muted:#a9a6d0;
+  --accent:#7c6cff; --accent-2:#5b4bdb;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding:28px 16px 56px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+header img{height:34px;width:auto}
+h1{font-size:28px;line-height:1.15;margin:0 0 8px;font-weight:800}
+.lead{color:var(--muted);margin:0 0 24px}
+.list{display:grid;gap:12px}
+.item{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 14px 16px}
+.ico{flex:none;width:44px;height:44px;border-radius:12px;background:#201d4a;display:grid;place-items:center;font-size:22px}
+.txt{flex:1;min-width:0}
+.txt strong{display:block;font-weight:700}
+.txt span{color:var(--muted);font-size:13px}
+.btn{flex:none;display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:12px;min-height:44px;line-height:22px}
+.btn:hover,.btn:focus-visible{background:var(--accent-2)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.help{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.help h2{font-size:16px;margin:0 0 8px}
+.help ol{margin:0;padding-left:20px;color:var(--muted)}
+.help li{margin:4px 0}
+footer{margin-top:32px;color:var(--muted);font-size:13px;text-align:center}
+footer a{color:var(--muted)}
+@media (max-width:420px){.item{flex-wrap:wrap}.btn{width:100%;text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="img/logo.svg" alt="MTKNetwork">
+  </header>
+
+  <h1>Uygulamayı indir</h1>
+  <p class="lead">Cihazınıza uygun olanın yanındaki <strong>İndir</strong> düğmesine dokunun.</p>
+
+  <!-- Yeni uygulama eklemek için: aşağıdaki liste içine aynı biçimde bir satır ekleyin. -->
+  <div class="list" id="list"></div>
+
+  <div class="help">
+    <h2>Uygulamaya nasıl giriş yapılır?</h2>
+    <ol>
+      <li>Uygulamayı açın ve giriş ekranını seçin.</li>
+      <li>Size gönderilen mesajdaki <strong>sunucu adresini</strong>, <strong>kullanıcı adını</strong> ve <strong>şifreyi</strong> girin.</li>
+      <li>Mesajdaki değere dokunup yalnızca o değeri kopyalayabilirsiniz.</li>
+    </ol>
+  </div>
+
+  <footer>
+    Destek için WhatsApp'tan bize yazabilirsiniz.<br>
+    <a href="index.html">MTKNetwork</a> · © 2026
+  </footer>
+</div>
+
+<script>
+// ---- Uygulama listesi: buradan düzenlenir ----
+var APPS = [
+  { icon: "🤖", name: "Android (telefon / TV)", note: "MTKNetwork Player · Google Play", url: "https://play.google.com/store/apps/details?id=com.mtknetwork.player" },
+  { icon: "🍎", name: "iPhone / iPad", note: "App Store", url: "https://apps.apple.com/tr/app/smarters-player-lite/id1628995509" },
+  { icon: "🪟", name: "Windows", note: "Kurulum dosyası (.exe)", url: "https://xtreamplayer.com/download/windows/XtreamPlayer-Setup-4.3.0.exe" },
+  { icon: "💻", name: "macOS", note: "Kurulum dosyası (.dmg)", url: "https://xtreamplayer.com/download/macos/XtreamPlayer-4.2.0.dmg" },
+  { icon: "🐧", name: "Linux", note: "Kurulum dosyası (.deb)", url: "https://xtreamplayer.com/download/linux/XtreamPlayer-4.2.0.deb" }
+];
+var list = document.getElementById("list");
+APPS.forEach(function (a) {
+  var d = document.createElement("div");
+  d.className = "item";
+  d.innerHTML = '<div class="ico"></div><div class="txt"><strong></strong><span></span></div><a class="btn" rel="noopener">İndir</a>';
+  d.querySelector(".ico").textContent = a.icon;
+  d.querySelector("strong").textContent = a.name;
+  d.querySelector("span").textContent = a.note;
+  d.querySelector("a").href = a.url;
+  list.appendChild(d);
+});
+</script>
+</body>
+</html>
