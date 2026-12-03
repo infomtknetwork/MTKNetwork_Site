@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="tr" data-tema="koyu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTKNetwork Player · Telefon ve Android TV için medya oynatıcı</title>
+<meta name="description" content="MTKNetwork Player: telefon, tablet ve Android TV için hızlı medya oynatıcı. Portal (Xtream) ve M3U desteği, TV rehberi, geriye dönük izleme, altyazı ve ses seçimi. Google Play'de ücretsiz.">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="img/ikon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MTKNetwork Player">
+<meta property="og:description" content="Telefon, tablet ve Android TV için hızlı medya oynatıcı. Google Play'de ücretsiz.">
+<meta property="og:image" content="https://infomtknetwork.github.io/MTKNetwork_Site/img/paylasim.png">
+<meta name="theme-color" content="#0B0A1A">
+<style>
+@font-face{font-family:Manrope;src:url(font/manrope_regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url(font/manrope_semibold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:Manrope;src:url(font/manrope_bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Manrope;src:url(font/manrope_extrabold.ttf) format("truetype");font-weight:800;font-display:swap}
+:root{
+  --zemin:#0B0A1A;--yuzey:#0E0D24;--yuzey2:#16152F;--cizgi:#2A2846;
+  --yazi:#F3F2FA;--ikincil:#9C98B8;--vurgu:#B9A6F2;--birincil:#1E8BFF;
+  --degrade:linear-gradient(135deg,#1E8BFF 0%,#8E4BDB 100%);
+}
+*{box-sizing:border-box}
+img{max-width:100%;height:auto}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--zemin);color:var(--yazi);font-family:Manrope,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--vurgu)}
+.kap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.ust{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+header.ust img{height:44px;display:block}
+header.ust nav a{color:var(--ikincil);text-decoration:none;font-weight:600;font-size:15px;margin-left:22px}
+header.ust nav a:hover{color:var(--yazi)}
+.kahraman{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:48px 0 72px}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-.02em;margin:0 0 18px;font-weight:800}
+h1 span{background:var(--degrade);-webkit-background-clip:text;background-clip:text;color:transparent}
+.alt{font-size:19px;color:var(--ikincil);margin:0 0 28px;max-width:34em}
+.dugmeler{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px}
+.btn-ana{background:var(--degrade);color:#fff}
+.btn-ana:hover{filter:brightness(1.08)}
+.btn-ikinci{border:1px solid var(--cizgi);color:var(--yazi);background:var(--yuzey)}
+.qr{display:flex;gap:14px;align-items:center;margin-top:26px;color:var(--ikincil);font-size:14px}
+.qr img{width:92px;height:92px;border-radius:10px;background:#fff;padding:4px}
+.vitrin{position:relative}
+.vitrin .tv{width:100%;border-radius:16px;border:1px solid var(--cizgi);box-shadow:0 30px 80px rgba(30,139,255,.18)}
+.vitrin .tel{position:absolute;width:24%;right:3%;bottom:-18%;border-radius:18px;border:3px solid var(--yuzey2);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+section{padding:64px 0;border-top:1px solid var(--cizgi)}
+h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.015em;margin:0 0 10px;font-weight:800}
+.bolum-alt{color:var(--ikincil);margin:0 0 32px}
+.ozellikler{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.kart{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:16px;padding:22px}
+.kart h3{margin:10px 0 6px;font-size:17px}
+.kart p{margin:0;color:var(--ikincil);font-size:15px}
+.ikon{width:40px;height:40px;border-radius:10px;background:var(--yuzey2);display:grid;place-items:center}
+.ikon svg{width:22px;height:22px;stroke:url(#g);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.galeri{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.galeri img{width:100%;border-radius:14px;border:1px solid var(--cizgi);display:block}
+.galeri figcaption{color:var(--ikincil);font-size:14px;margin-top:8px}
+.kurulum{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.kurulum ol{margin:12px 0 0;padding-left:20px}
+.kurulum li{margin:8px 0;color:var(--ikincil)}
+.kurulum li b{color:var(--yazi)}
+.not{margin-top:18px;padding:16px 18px;border-radius:12px;background:var(--yuzey2);color:var(--ikincil);font-size:15px}
+details{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--ikincil);margin:10px 0 0}
+.yorum{text-align:center;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:20px;padding:40px 24px}
+.yorum p{color:var(--ikincil);max-width:36em;margin:8px auto 22px}
+footer{border-top:1px solid var(--cizgi);padding:28px 0 40px;color:var(--ikincil);font-size:14px}
+footer .kap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+footer a{color:var(--ikincil)}
+@media (max-width:860px){
+  .kahraman{grid-template-columns:1fr;gap:56px;padding-top:24px}
+  .ozellikler,.galeri{grid-template-columns:1fr 1fr}
+  .kurulum{grid-template-columns:1fr}
+  header.ust nav{display:none}
+}
+@media (max-width:520px){
+  .ozellikler,.galeri{grid-template-columns:1fr}
+  .qr{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E8BFF"/><stop offset="1" stop-color="#8E4BDB"/></linearGradient></defs></svg>
+
+<div class="kap">
+  <header class="ust">
+    <img src="img/logo.svg" alt="MTKNetwork Player">
+    <nav>
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#kurulum">Kurulum</a>
+      <a href="#sss">Sorular</a>
+    </nav>
+  </header>
+
+  <div class="kahraman">
+    <div>
+      <h1>Telefonda ve TV'de <span>akıcı izleme</span></h1>
+      <p class="alt">MTKNetwork Player; telefon, tablet ve Android TV için hızlı ve sade bir medya oynatıcı. Hizmet sağlayıcınızın portal (Xtream) ya da M3U bilgileriyle giriş yapın, TV rehberiyle birlikte izleyin.</p>
+      <div class="dugmeler">
+        <a class="btn btn-ana" href="https://play.google.com/store/apps/details?id=com.mtknetwork.player">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>
+          Google Play'den indir
+        </a>
+        <a class="btn btn-ikinci" href="#kurulum">TV'ye nasıl kurulur?</a>
+      </div>
+      <div class="qr">
+        <img src="img/qr-play.png" alt="Google Play QR kodu">
+        <span>Telefonun kamerasıyla okut,<br>doğrudan Play sayfası açılsın.</span>
+      </div>
+    </div>
+    <div class="vitrin">
+      <img class="tv" src="img/tv-anasayfa.webp" alt="Android TV ana sayfa" width="1280" height="720">
+      <img class="tel" src="img/telefon-detay.webp" alt="Telefonda film detayı" width="540" height="960">
+    </div>
+  </div>
+</div>
+
+<section id="ozellikler">
+  <div class="kap">
+    <h2>Neler var?</h2>
+    <p class="bolum-alt">Tek uygulama: telefon, tablet ve Android TV. Kumandayla rahat kullanım için tasarlandı.</p>
+    <div class="ozellikler">
+      <div class="kart"><div class="ikon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 4v14"/></svg></div><h3>TV rehberi</h3><p>Kanalların yayın akışı tek ekranda, şimdi ve sonra ne var hemen görün.</p></div>
+      <div class="kart"><div class="ikon"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5M12 8v4l3 2"/></svg></div><h3>Geriye dönük izleme</h3><p>Destekleyen kanallarda kaçırdığınız programı rehberden açın.</p></div>
+      <div class="kart"><div class="ikon"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="13" height="10" rx="2"/><rect x="11" y="11" width="11" height="8" rx="2"/></svg></div><h3>Kanal önizlemesi</h3><p>Listede gezinirken kanalı küçük pencerede görün, sonra tam ekrana geçin.</p></div>
+      <div class="kart"><div class="ikon"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div><h3>Program hatırlatma</h3><p>İzlemek istediğiniz program başlamadan bildirim alın.</p></div>
+      <div class="kart"><div class="ikon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h10"/></svg></div><h3>Ses ve altyazı</h3><p>Dil seçimi, altyazı görünümü ve altyazı zamanlamasını ileri/geri alma.</p></div>
+      <div class="kart"><div class="ikon"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg></div><h3>Kaldığın yerden devam</h3><p>Film ve dizilerde son izlediğiniz yer hatırlanır.</p></div>
+      <div class="kart"><div class="ikon"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></div><h3>Favoriler</h3><p>Sık izlediğiniz kanallar ve içerikler bir tuşla elinizin altında.</p></div>
+      <div class="kart"><div class="ikon"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Ebeveyn kilidi</h3><p>İstediğiniz kategorileri PIN ile kilitleyin ya da gizleyin.</p></div>
+      <div class="kart"><div class="ikon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></div><h3>Akıcı oynatma</h3><p>Bağlantı zayıflarsa daha düşük kaliteye otomatik geçiş, geniş ses biçimi desteği.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="kap">
+    <h2>Ekranlar</h2>
+    <p class="bolum-alt">Görüntüler örnek içerikle hazırlanmıştır.</p>
+    <div class="galeri">
+      <figure style="margin:0"><img src="img/tv-rehber.webp" alt="TV rehberi" loading="lazy" width="1280" height="720"><figcaption>TV rehberi</figcaption></figure>
+      <figure style="margin:0"><img src="img/tv-dizi.webp" alt="Dizi detayı" loading="lazy" width="1280" height="720"><figcaption>Dizi detayı ve bölümler</figcaption></figure>
+      <figure style="margin:0"><img src="img/tv-anasayfa.webp" alt="Ana sayfa" loading="lazy" width="1280" height="720"><figcaption>İzlemeye devam et</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="kurulum">
+  <div class="kap">
+    <h2>Kurulum</h2>
+    <p class="bolum-alt">İki dakikada hazır.</p>
+    <div class="kurulum">
+      <div class="kart">
+        <h3>Android TV / Google TV</h3>
+        <ol>
+          <li>TV'de <b>Google Play Store</b>'u açın.</li>
+          <li>Arama kısmına <b>MTKNetwork Player</b> yazın ve <b>Yükle</b>'ye basın.</li>
+          <li>Kolay yol: Telefonda ya da bilgisayarda <a href="https://play.google.com/store/apps/details?id=com.mtknetwork.player">Play sayfasını</a> açın, <b>Yükle</b>'den TV'nizi seçin; uygulama TV'ye kendiliğinden iner.</li>
+          <li>Uygulamayı açın, <b>portal</b> ya da <b>M3U</b> bilgilerinizi girin.</li>
+        </ol>
+      </div>
+      <div class="kart">
+        <h3>Telefon / Tablet</h3>
+        <ol>
+          <li>Yukarıdaki <b>Google Play'den indir</b> düğmesine basın ya da QR kodu okutun.</li>
+          <li><b>Yükle</b>'ye basın.</li>
+          <li>Uygulamayı açın, <b>portal</b> ya da <b>M3U</b> bilgilerinizi girin.</li>
+          <li>Kanallar, filmler ve diziler hazır.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="not">MTKNetwork Player bir oynatıcıdır, kendi içinde kanal ya da yayın içeriği bulunmaz. Giriş bilgilerini kullandığınız hizmet sağlayıcınızdan alırsınız.</div>
+  </div>
+</section>
+
+<section id="sss">
+  <div class="kap">
+    <h2>Sık sorulanlar</h2>
+    <p class="bolum-alt">&nbsp;</p>
+    <details><summary>Uygulama ücretli mi?</summary><p>Hayır, Google Play'den ücretsiz indirilir.</p></details>
+    <details><summary>Hangi cihazlarda çalışır?</summary><p>Android 8.0 ve üzeri telefon ve tabletler, Android TV ve Google TV cihazları.</p></details>
+    <details><summary>Uygulama içinde kanal var mı?</summary><p>Hayır. Uygulama bir oynatıcıdır; kendi hizmet sağlayıcınızın portal (Xtream) ya da M3U bilgileriyle çalışır.</p></details>
+    <details><summary>Bir sorun yaşarsam ne yapmalıyım?</summary><p>Uygulamada <b>Ayarlar → İletişim → Hata bildir</b> bölümünden ya da <a href="mailto:info.mtknetwork@gmail.com">info.mtknetwork@gmail.com</a> adresinden bize yazın.</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="kap">
+    <div class="yorum">
+      <h2>Beğendiniz mi?</h2>
+      <p>Google Play'de bir puan ve kısa bir yorum bırakırsanız uygulamayı daha çok kişinin bulmasına yardımcı olursunuz.</p>
+      <a class="btn btn-ana" href="https://play.google.com/store/apps/details?id=com.mtknetwork.player">Google Play'de puan ver</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="kap">
+    <span>© 2026 MTKNetwork · <a href="mailto:info.mtknetwork@gmail.com">info.mtknetwork@gmail.com</a></span>
+    <span><a href="https://sites.google.com/view/mtknetworkplayer/gizlilik-politikası">Gizlilik politikası</a> · <a href="https://sites.google.com/view/mtknetworkplayer">Yasal bilgiler</a></span>
+  </div>
+</footer>
+</body>
+</html>
