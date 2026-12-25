@@ -11,7 +11,7 @@
 <meta property="og:title" content="MTKNetwork Player">
 <meta property="og:description" content="A fast media player for phones, tablets and Android TV. Free on Google Play.">
 <meta property="og:image" content="https://infomtknetwork.github.io/MTKNetwork_Site/img/paylasim.png">
-<meta name="theme-color" content="#0B0A1A">
+<meta name="theme-color" content="#0B0B0D">
 <link rel="alternate" hreflang="tr" href="https://infomtknetwork.github.io/MTKNetwork_Site/">
 <link rel="alternate" hreflang="en" href="https://infomtknetwork.github.io/MTKNetwork_Site/en/">
 <style>
@@ -20,9 +20,9 @@
 @font-face{font-family:Manrope;src:url(../font/manrope_bold.ttf) format("truetype");font-weight:700;font-display:swap}
 @font-face{font-family:Manrope;src:url(../font/manrope_extrabold.ttf) format("truetype");font-weight:800;font-display:swap}
 :root{
-  --zemin:#0B0A1A;--yuzey:#0E0D24;--yuzey2:#16152F;--cizgi:#2A2846;
-  --yazi:#F3F2FA;--ikincil:#9C98B8;--vurgu:#B9A6F2;--birincil:#1E8BFF;
-  --degrade:linear-gradient(135deg,#1E8BFF 0%,#8E4BDB 100%);
+  --zemin:#0B0B0D;--yuzey:#121214;--yuzey2:#1B1A18;--cizgi:#34302A;
+  --yazi:#F3EFE6;--ikincil:#A9A294;--vurgu:#E3C27A;--birincil:#E6C373;
+  --degrade:linear-gradient(135deg,#F0D48C 0%,#B98A3C 100%);
 }
 *{box-sizing:border-box}
 img{max-width:100%;height:auto}
@@ -40,14 +40,13 @@ h1 span{background:var(--degrade);-webkit-background-clip:text;background-clip:t
 .alt{font-size:19px;color:var(--ikincil);margin:0 0 28px;max-width:34em}
 .dugmeler{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px}
-.btn-ana{background:var(--degrade);color:#fff}
+.btn-ana{background:var(--degrade);color:#1A1408}
 .btn-ana:hover{filter:brightness(1.08)}
 .btn-ikinci{border:1px solid var(--cizgi);color:var(--yazi);background:var(--yuzey)}
 .qr{display:flex;gap:14px;align-items:center;margin-top:26px;color:var(--ikincil);font-size:14px}
 .qr img{width:92px;height:92px;border-radius:10px;background:#fff;padding:4px}
 .vitrin{position:relative}
-.vitrin .tv{width:100%;border-radius:16px;border:1px solid var(--cizgi);box-shadow:0 30px 80px rgba(30,139,255,.18)}
-.vitrin .tel{position:absolute;width:24%;right:3%;bottom:-18%;border-radius:18px;border:3px solid var(--yuzey2);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.vitrin .tv{width:100%;border-radius:16px;border:1px solid var(--cizgi);box-shadow:0 30px 80px rgba(212,175,99,.16)}
 section{padding:64px 0;border-top:1px solid var(--cizgi)}
 h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.015em;margin:0 0 10px;font-weight:800}
 .bolum-alt{color:var(--ikincil);margin:0 0 32px}
@@ -86,7 +85,7 @@ footer a{color:var(--ikincil)}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E8BFF"/><stop offset="1" stop-color="#8E4BDB"/></linearGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6C373"/><stop offset="1" stop-color="#B98A3C"/></linearGradient></defs></svg>
 
 <div class="kap">
   <header class="ust">
@@ -105,7 +104,7 @@ footer a{color:var(--ikincil)}
       <p class="alt">MTKNetwork Player is a fast, clean media player for phones, tablets and Android TV. Sign in with your provider's portal (Xtream Codes) or M3U details and watch with a full TV guide.</p>
       <div class="dugmeler">
         <a class="btn btn-ana" href="https://play.google.com/store/apps/details?id=com.mtknetwork.player&amp;hl=en">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#1A1408" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>
           Get it on Google Play
         </a>
         <a class="btn btn-ikinci" href="#kurulum">How to install on TV</a>
@@ -116,8 +115,7 @@ footer a{color:var(--ikincil)}
       </div>
     </div>
     <div class="vitrin">
-      <img class="tv" src="img/tv-home.webp" alt="Android TV home screen" width="1280" height="720">
-      <img class="tel" src="img/phone-details.webp" alt="Movie details on phone" width="540" height="960">
+      <img class="tv" src="img/screens.webp" alt="MTKNetwork Player on TV, tablet and phone" width="1200" height="840">
     </div>
   </div>
 </div>
@@ -214,7 +212,7 @@ footer a{color:var(--ikincil)}
 
 <footer>
   <div class="kap">
-    <span>© 2026 MTKNetwork · <a href="mailto:info.mtknetwork@gmail.com">info.mtknetwork@gmail.com</a></span>
+    <span>© 2026 MTKNetwork · <a href="mailto:info.mtknetwork@gmail.com">info.mtknetwork@gmail.com</a> · <a href="https://www.instagram.com/mtknetworkapps/">Instagram</a></span>
     <span><a href="https://sites.google.com/view/mtknetworkplayer/gizlilik-politikası">Privacy policy</a> · <a href="https://sites.google.com/view/mtknetworkplayer">Legal</a></span>
   </div>
 </footer>
