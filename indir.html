@@ -2,132 +2,201 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<!-- Güvenlik: sayfa yalnızca kendi dosyalarını yükler. Alttaki script değişirse sha256 değeri de yenilenmeli. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-KhhKNLIDiAYzyQ9eyk7rxlnLKCx+w2I49KlwqBqzJsw='; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0B0B0D">
-<title>Uygulama İndir · MTKNetwork</title>
+<title>MTKNetwork Player indir</title>
+<meta name="description" content="MTKNetwork Player'ı telefonunuza, Android TV'nize ya da Windows bilgisayarınıza kurun.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="MTKNetwork Player indir">
+<meta property="og:description" content="Telefon, Android TV ve Windows için kurulum sayfası.">
+<meta property="og:url" content="https://infomtknetwork.github.io/MTKNetwork_Site/indir.html">
+<meta property="og:image" content="https://infomtknetwork.github.io/MTKNetwork_Site/img/paylasim.png">
 <link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="img/ikon-192.png">
+<link rel="preload" href="font/manrope_regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="font/manrope_bold.ttf" as="font" type="font/ttf" crossorigin>
 <style>
 @font-face{font-family:"Manrope";font-weight:400;src:url("font/manrope_regular.ttf") format("truetype");font-display:swap}
-@font-face{font-family:"Manrope";font-weight:600;src:url("font/manrope_semibold.ttf") format("truetype");font-display:swap}
 @font-face{font-family:"Manrope";font-weight:700;src:url("font/manrope_bold.ttf") format("truetype");font-display:swap}
-@font-face{font-family:"Manrope";font-weight:800;src:url("font/manrope_extrabold.ttf") format("truetype");font-display:swap}
-:root{
-  --bg:#0B0B0D; --card:#141416; --line:#34302A; --text:#F3EFE6; --muted:#A9A294;
-  --accent:#D4AF63; --accent-2:#B98A3C;
-}
+:root{color-scheme:dark;--bg:#0B0B0D;--card:#141416;--line:#34302A;--text:#F3EFE6;--muted:#B3AC9E;--accent:#D4AF63;--accent-2:#E3C482}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
-.wrap{max-width:640px;margin:0 auto;padding:28px 16px 56px}
-header{display:flex;align-items:center;gap:12px;margin-bottom:28px}
-header img{height:34px;width:auto}
-h1{font-size:28px;line-height:1.15;margin:0 0 8px;font-weight:800}
-.lead{color:var(--muted);margin:0 0 24px}
-.list{display:grid;gap:12px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 14px 16px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 "Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:680px;margin:0 auto;padding:28px 16px 40px}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
+.logo{display:block;height:40px;width:auto;margin-bottom:32px}
+h1{font-size:clamp(28px,7vw,38px);line-height:1.15;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 28px;max-width:52ch}
+h2{font-size:20px;line-height:1.3;margin:44px 0 14px}
+h3{font-size:17px;line-height:1.35;margin:0}
+h4{font-size:15px;margin:18px 0 0}
+.list{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.senin{order:-1;border-color:var(--accent)}
+.etiket{display:none;margin:0 0 12px;color:var(--accent);font-size:14px;font-weight:700}
+.senin .etiket{display:block}
 .row{display:flex;align-items:center;gap:14px}
-.ico{flex:none;width:52px;height:52px;border-radius:13px;background:#0B0B0D;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
-.ico img{width:100%;height:100%;display:block}
-.ico svg{width:26px;height:26px;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tip{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-.guide{margin-top:12px;border-top:1px solid var(--line)}
-.guide summary{cursor:pointer;min-height:44px;padding-top:12px;color:var(--accent);font-weight:600;font-size:14px}
-.guide summary:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:8px}
-.guide ol{list-style:none;margin:8px 0 2px;padding:0;display:grid;gap:18px}
-.guide li{color:var(--text);font-size:14px}
-.guide li b{color:var(--accent);margin-right:6px}
-.guide img{display:block;width:100%;height:auto;margin-top:8px;border-radius:12px;border:1px solid var(--line)}
+.ico{flex:none;width:52px;height:52px;border-radius:13px;border:1px solid var(--line);overflow:hidden}
+.ico img{display:block;width:100%;height:100%}
 .txt{flex:1;min-width:0}
-.txt strong{display:block;font-weight:700}
-.txt span{color:var(--muted);font-size:13px}
-.btn{flex:none;display:inline-block;background:var(--accent);color:#1A1408;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:12px;min-height:44px;line-height:22px}
-.btn:hover,.btn:focus-visible{background:var(--accent-2)}
-.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.help{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.help h2{font-size:16px;margin:0 0 8px}
-.help ol{margin:0;padding-left:20px;color:var(--muted)}
-.help li{margin:4px 0}
-footer{margin-top:32px;color:var(--muted);font-size:13px;text-align:center}
-footer a{color:var(--muted)}
-@media (max-width:420px){.row{flex-wrap:wrap}.btn{width:100%;text-align:center}}
+.txt p{margin:2px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
+.btn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#1A1408;font-weight:700;text-decoration:none}
+.btn:hover{background:var(--accent-2);border-color:var(--accent-2)}
+.btn.ikincil{background:none;color:var(--accent)}
+.btn.ikincil:hover{color:var(--accent-2)}
+.not{margin:14px 0 0;color:var(--muted);font-size:14px}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;cursor:pointer;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.kur{margin:14px 0 -8px;border-top:1px solid var(--line)}
+.kur summary{color:var(--accent);font-size:15px}
+.kur ol,.giris ol{margin:10px 0 0;padding-left:22px}
+.kur li,.giris li{margin:0 0 14px;padding-left:4px}
+li::marker{color:var(--accent);font-weight:700}
+.kur img,.giris img{display:block;max-width:100%;height:auto;margin-top:10px;border:1px solid var(--line);border-radius:10px}
+.giris img{max-width:min(100%,460px)}
+.nb{white-space:nowrap}
+.diger .not{margin:0 0 14px}
+.ipucu{margin:0 0 16px;padding:12px 14px;background:#1F1B13;border-radius:10px;font-size:15px}
+.baglanti{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.diger{padding:4px 16px}
+.diger .row{padding:12px 0;border-top:1px solid var(--line)}
+.sss details{border-top:1px solid var(--line)}
+.sss details:last-child{border-bottom:1px solid var(--line)}
+.sss summary{padding:10px 0}
+.sss p{margin:0 0 16px;color:var(--muted)}
+footer{margin-top:44px;color:var(--muted);font-size:14px}
+footer nav{display:flex;flex-wrap:wrap;gap:0 22px}
+footer nav a{display:inline-flex;align-items:center;min-height:44px}
+footer p{margin:10px 0 0}
+@media (max-width:460px){.row{flex-wrap:wrap}.txt{flex-basis:calc(100% - 66px)}.btn{width:100%}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <img src="img/logo.svg" alt="MTKNetwork">
-  </header>
+<header>
+  <img class="logo" src="img/logo.svg" alt="MTKNetwork Player">
+  <h1>MTKNetwork Player'ı indirin</h1>
+  <p class="lead">Telefon, tablet, Android TV ve Windows için ücretsiz medya oynatıcı. Cihazınızı seçin, adımları izleyin.</p>
+</header>
+<main>
+  <div class="list">
 
-  <h1>Uygulamayı indir</h1>
-  <p class="lead">Cihazınıza uygun olanın yanındaki <strong>İndir</strong> düğmesine dokunun.</p>
+    <section class="card" id="android" aria-labelledby="b-android">
+      <p class="etiket">Bu cihaza uygun</p>
+      <div class="row"><span class="ico"><img src="img/ikon-192.png" alt="" width="52" height="52"></span>
+        <div class="txt"><h3 id="b-android">Android telefon, tablet ve TV</h3><p>Google Play</p></div>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.mtknetwork.player" target="_blank" rel="noopener noreferrer" aria-label="Android için Google Play'den indir">İndir</a>
+      </div>
+      <details class="kur"><summary>Resimli kurulum</summary>
+        <h4>Telefon ve tablet</h4>
+        <ol>
+          <li>İndir düğmesine dokunun, Google Play açılır.</li>
+          <li>Yükle'ye dokunun.<img src="img/kurulum-play.webp" alt="Google Play'de MTKNetwork Player sayfası, Yükle düğmesi işaretli" width="485" height="297" loading="lazy"></li>
+          <li>Kurulum bitince Aç'a dokunun ve giriş bilgilerinizi yazın.</li>
+        </ol>
+        <h4>Android TV ve Google TV</h4>
+        <ol>
+          <li>TV'de Google Play Store'u açın.</li>
+          <li>Aramaya MTKNetwork Player yazın, altın MTK logolu uygulamayı seçin.</li>
+          <li>Yükle'ye, bitince Aç'a basın ve giriş bilgilerinizi yazın.</li>
+        </ol>
+        <p class="ipucu"><strong>Kolay yol:</strong> Telefonunuzda Google Play sayfasını açın, Yükle'nin yanındaki oktan TV'nizi seçin. İki cihazda aynı Google hesabı açık olmalı.</p>
+        <a class="baglanti" href="https://youtu.be/H3E1r0YJb7w" target="_blank" rel="noopener noreferrer">TV kurulum videosunu izleyin</a>
+      </details>
+      <p class="not">Uygulamayı kullandıysanız olumlu ya da olumsuz düşüncenizi ve eksik gördüğünüz yerleri <a href="https://play.google.com/store/apps/details?id=com.mtknetwork.player" target="_blank" rel="noopener noreferrer">Google Play'de yazın</a>. Uygulamayı bu yorumlara göre geliştiriyoruz.</p>
+    </section>
 
-  <!-- Yeni uygulama eklemek için: aşağıdaki liste içine aynı biçimde bir satır ekleyin. -->
-  <div class="list" id="list"></div>
+    <section class="card" id="windows" aria-labelledby="b-windows">
+      <p class="etiket">Bu cihaza uygun</p>
+      <div class="row"><span class="ico"><img src="img/ikon-192.png" alt="" width="52" height="52"></span>
+        <div class="txt"><h3 id="b-windows">Windows bilgisayar</h3><p>Windows 10 / 11 (64 bit) · 70 MB<span class="nb" id="surum"></span></p></div>
+        <a class="btn" href="https://github.com/infomtknetwork/MTKNetwork_Indir/releases/latest/download/MTKNetwork_Player_Kurulum.exe" aria-label="Windows kurulum dosyasını indir">İndir</a>
+      </div>
+      <details class="kur"><summary>Resimli kurulum</summary>
+        <ol>
+          <li>İndir düğmesine basın ve inen MTKNetwork_Player_Kurulum.exe dosyasını açın.</li>
+          <li>Dili seçip Tamam'a basın.<img src="img/kurulum-win-1.webp" alt="Dil seçme penceresi, Tamam düğmesi işaretli" width="477" height="225" loading="lazy"></li>
+          <li>Masaüstü simgesi işaretli kalsın, Sonraki'ye basın. Önce klasör sorulursa değiştirmeden Sonraki'ye basın.<img src="img/kurulum-win-2.webp" alt="Ek işlemler penceresi, masaüstü simgesi kutusu ve Sonraki düğmesi işaretli" width="795" height="612" loading="lazy"></li>
+          <li>Kur'a basın.<img src="img/kurulum-win-3.webp" alt="Kurulmaya hazır penceresi, Kur düğmesi işaretli" width="795" height="612" loading="lazy"></li>
+          <li>Kurulum bitince uygulamayı açın ve giriş bilgilerinizi yazın. İlk açılış 10 saniye kadar sürebilir.</li>
+        </ol>
+      </details>
+      <p class="not">Windows 'bilinmeyen yayıncı' uyarısı gösterirse Ek bilgi &gt; Yine de çalıştır'a basın.</p>
+    </section>
 
-  <div class="help">
-    <h2>Uygulamaya nasıl giriş yapılır?</h2>
-    <ol>
-      <li>Uygulamayı açın ve giriş ekranını seçin.</li>
-      <li>Size gönderilen mesajdaki <strong>sunucu adresini</strong>, <strong>kullanıcı adını</strong> ve <strong>şifreyi</strong> girin.</li>
-      <li>Mesajdaki değere dokunup yalnızca o değeri kopyalayabilirsiniz.</li>
-    </ol>
+    <section class="card" id="ios" aria-labelledby="b-ios">
+      <p class="etiket">Bu cihaza uygun</p>
+      <div class="row"><span class="ico"><img src="img/ikon-192.png" alt="" width="52" height="52"></span>
+        <div class="txt"><h3 id="b-ios">iPhone ve iPad</h3><p>Kendi uygulamamız hazırlanıyor</p></div>
+        <a class="btn ikincil" href="https://apps.apple.com/tr/app/smarters-player-lite/id1628995509" target="_blank" rel="noopener noreferrer">Geçici uygulama</a>
+      </div>
+      <p class="not">Uygulamamız çıkana kadar App Store'daki Smarters Player Lite'ı kullanabilirsiniz. O uygulama başka bir firmanındır.</p>
+    </section>
+
+    <details class="card diger" id="diger"><summary>Mac ve Linux</summary>
+      <p class="not">Bu cihazlar için kendi uygulamamız yok. Başka bir firmanın Xtream Player uygulamasını kullanabilirsiniz.</p>
+      <div class="row"><div class="txt"><h3>macOS</h3><p>Xtream Player · .dmg dosyası</p></div><a class="btn ikincil" href="https://xtreamplayer.com/download/macos/XtreamPlayer-4.2.0.dmg" rel="noopener noreferrer" aria-label="macOS için Xtream Player indir">İndir</a></div>
+      <div class="row"><div class="txt"><h3>Linux</h3><p>Xtream Player · .deb dosyası</p></div><a class="btn ikincil" href="https://xtreamplayer.com/download/linux/XtreamPlayer-4.2.0.deb" rel="noopener noreferrer" aria-label="Linux için Xtream Player indir">İndir</a></div>
+    </details>
   </div>
 
-  <footer>
-    Destek: <a href="mailto:info.mtknetwork@gmail.com">info.mtknetwork@gmail.com</a> · <a href="https://www.instagram.com/mtknetworkapps/" target="_blank" rel="noopener">Instagram</a><br>
-    <a href="index.html">MTKNetwork</a> · © 2026
-  </footer>
-</div>
+  <section class="giris" aria-labelledby="b-giris">
+    <h2 id="b-giris">Giriş yapma</h2>
+    <div class="card">
+      <ol>
+        <li>Uygulamayı açın. Giriş ekranında <strong>Portal adresi</strong> seçili olsun.</li>
+        <li>Size gönderilen mesajdaki <strong>sunucu adresini</strong> Portal adresi kutusuna, <strong>kullanıcı adını</strong> ve <strong>şifreyi</strong> kendi kutularına yazın.</li>
+        <li>Giriş yap'a basın.</li>
+      </ol>
+      <img src="img/giris-ekrani.webp" alt="Giriş ekranı: Portal adresi, Kullanıcı adı ve Şifre kutuları ile Giriş yap düğmesi işaretli" width="713" height="614" loading="lazy">
+    </div>
+  </section>
 
+  <section class="sss" aria-labelledby="b-sss">
+    <h2 id="b-sss">Sık sorulanlar</h2>
+    <details><summary>Giriş yapamıyorum, ne yapmalıyım?</summary><p>Bilgileri mesajdan kopyalayıp yapıştırın. Başta ya da sonda boşluk kalmasın, büyük ve küçük harfler aynı olsun. Adresin başındaki http ve sondaki sayı da yazılmalı. Yine olmazsa bilgileri size gönderen kişiye sorun.</p></details>
+    <details><summary>Uygulamada kanal ya da film var mı?</summary><p>Hayır. MTKNetwork Player yalnızca bir oynatıcıdır, içerik sağlamaz ve satmaz. Kendi sağlayıcınızdan aldığınız hesabı oynatır.</p></details>
+    <details><summary>Windows neden uyarı gösteriyor?</summary><p>Uygulama yeni ve henüz dijital imzası yok, Windows bu yüzden yayıncıyı tanımıyor. Kurulum dosyasını yalnızca bu sayfadan indirin. Başka yerden gelen dosyayı açmayın.</p></details>
+    <details><summary>Uygulamayı nasıl güncellerim?</summary><p>Android'de güncelleme Google Play'den gelir. Windows'ta uygulama yeni sürüm çıkınca haber verir; bu sayfadan yeni dosyayı indirip kurmanız yeterlidir.</p></details>
+  </section>
+</main>
+<footer>
+  <nav aria-label="Destek ve yasal">
+    <a href="mailto:info.mtknetwork@gmail.com">info.mtknetwork@gmail.com</a>
+    <a href="https://www.instagram.com/mtknetworkapps/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="https://sites.google.com/view/mtknetworkplayer/gizlilik-politikası" target="_blank" rel="noopener noreferrer">Gizlilik politikası</a>
+    <a href="https://sites.google.com/view/mtknetworkplayer" target="_blank" rel="noopener noreferrer">Yasal bilgiler</a>
+  </nav>
+  <p>Bu sayfa çerez kullanmaz.</p>
+  <p>© 2026 MTKNetwork</p>
+</footer>
+</div>
 <script>
-// ---- Uygulama listesi: buradan düzenlenir ----
-// ours: true  -> bizim uygulama, MTK logosu çıkar. steps -> "Resimli anlatım" bölümü (yoksa görünmez). tip -> satırın altındaki kısa not.
-var ICONS = {
-  phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
-  laptop: '<rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2.5 19h19"/>',
-  terminal: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/>'
-};
-var APPS = [
-  { ours: true, name: "Android (telefon / TV)", note: "MTKNetwork Player · Google Play", url: "https://play.google.com/store/apps/details?id=com.mtknetwork.player" },
-  { icon: "phone", name: "iPhone / iPad", note: "App Store", url: "https://apps.apple.com/tr/app/smarters-player-lite/id1628995509" },
-  { ours: true, name: "Windows", note: "MTKNetwork Player · Windows 10 / 11 (64 bit)", url: "https://github.com/infomtknetwork/MTKNetwork_Indir/releases/latest/download/MTKNetwork_Player_Kurulum.exe",
-    tip: "Windows 'bilinmeyen yayıncı' uyarısı gösterirse Ek bilgi > Yine de çalıştır'a bas." },
-  { icon: "laptop", name: "macOS", note: "Kurulum dosyası (.dmg)", url: "https://xtreamplayer.com/download/macos/XtreamPlayer-4.2.0.dmg" },
-  { icon: "terminal", name: "Linux", note: "Kurulum dosyası (.deb)", url: "https://xtreamplayer.com/download/linux/XtreamPlayer-4.2.0.deb" }
-];
-var list = document.getElementById("list");
-APPS.forEach(function (a) {
-  var d = document.createElement("div");
-  d.className = "item";
-  d.innerHTML = '<div class="row"><div class="ico" aria-hidden="true"></div><div class="txt"><strong></strong><span></span></div><a class="btn" rel="noopener">İndir</a></div>';
-  d.querySelector(".ico").innerHTML = a.ours ? '<img src="img/ikon-192.png" alt="">' : '<svg viewBox="0 0 24 24">' + ICONS[a.icon] + '</svg>';
-  d.querySelector("strong").textContent = a.name;
-  d.querySelector("span").textContent = a.note;
-  d.querySelector("a").href = a.url;
-  d.querySelector("a").setAttribute("aria-label", a.name + " için indir");
-  if (a.tip) {
-    var t = document.createElement("p");
-    t.className = "tip";
-    t.textContent = a.tip;
-    d.appendChild(t);
+(function () {
+  // Ziyaretçinin cihazını bulur, o kartı öne alır. Hiçbir bilgi kaydedilmez, hiçbir yere gönderilmez.
+  var ua = navigator.userAgent;
+  var os = /Android/i.test(ua) ? "android"
+    : /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "ios"
+    : /Windows/.test(ua) ? "windows"
+    : /Macintosh|Linux/.test(ua) ? "diger" : "";
+  var kart = os && document.getElementById(os);
+  if (kart) {
+    kart.classList.add("senin");
+    if (os === "diger") kart.open = true;
   }
-  if (a.steps) {
-    var g = document.createElement("details"), ol = document.createElement("ol");
-    g.className = "guide";
-    g.innerHTML = "<summary>Resimli anlatım</summary>";
-    a.steps.forEach(function (s, i) {
-      var li = document.createElement("li"), n = document.createElement("b"), im = document.createElement("img");
-      n.textContent = i + 1 + ".";
-      im.src = s.img; im.alt = s.text; im.loading = "lazy";
-      li.append(n, s.text, im);
-      ol.appendChild(li);
-    });
-    g.appendChild(ol);
-    d.appendChild(g);
-  }
-  list.appendChild(d);
-});
+  // Windows sürüm numarası windows.json dosyasından okunur; okunamazsa satır boş kalır.
+  fetch("windows.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (j) {
+    if (/^[0-9.]+$/.test(j.version)) document.getElementById("surum").textContent = " · Sürüm " + j.version;
+  }).catch(function () {});
+})();
 </script>
 </body>
 </html>
