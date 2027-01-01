@@ -1,222 +1,111 @@
 <!doctype html>
-<html lang="en" data-tema="koyu">
+<html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MTKNetwork Player · Media player for phone and Android TV</title>
-<meta name="description" content="MTKNetwork Player: a fast media player for phones, tablets and Android TV. Portal (Xtream Codes) and M3U support, TV guide, catch-up, subtitle and audio selection. Free on Google Play.">
+<link rel="canonical" href="https://infomtknetwork.github.io/MTKNetwork_Site/en/">
+<meta name="theme-color" content="#0B0B0D">
+<title>MTKNetwork Player · Media player for Android, Windows and iPhone</title>
+<meta name="description" content="A fast, clean media player for phones, tablets, Android TV, Windows and iPhone. Portal and M3U support, TV guide, subtitle and audio selection. Free.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="MTKNetwork Player · Media player for Android, Windows and iPhone">
+<meta property="og:description" content="A fast, clean media player for phones, tablets, Android TV, Windows and iPhone. Portal and M3U support, TV guide, subtitle and audio selection. Free.">
+<meta property="og:url" content="https://infomtknetwork.github.io/MTKNetwork_Site/en/">
+<meta property="og:image" content="https://infomtknetwork.github.io/MTKNetwork_Site/img/paylasim.png">
 <link rel="icon" href="../favicon.ico">
 <link rel="apple-touch-icon" href="../img/ikon-192.png">
-<meta property="og:type" content="website">
-<meta property="og:title" content="MTKNetwork Player">
-<meta property="og:description" content="A fast media player for phones, tablets and Android TV. Free on Google Play.">
-<meta property="og:image" content="https://infomtknetwork.github.io/MTKNetwork_Site/img/paylasim.png">
-<meta name="theme-color" content="#0B0B0D">
+<link rel="preload" href="../font/manrope_regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../font/manrope_bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../stil.css?v=1">
 <link rel="alternate" hreflang="tr" href="https://infomtknetwork.github.io/MTKNetwork_Site/">
 <link rel="alternate" hreflang="en" href="https://infomtknetwork.github.io/MTKNetwork_Site/en/">
-<style>
-@font-face{font-family:Manrope;src:url(../font/manrope_regular.ttf) format("truetype");font-weight:400;font-display:swap}
-@font-face{font-family:Manrope;src:url(../font/manrope_semibold.ttf) format("truetype");font-weight:600;font-display:swap}
-@font-face{font-family:Manrope;src:url(../font/manrope_bold.ttf) format("truetype");font-weight:700;font-display:swap}
-@font-face{font-family:Manrope;src:url(../font/manrope_extrabold.ttf) format("truetype");font-weight:800;font-display:swap}
-:root{
-  --zemin:#0B0B0D;--yuzey:#121214;--yuzey2:#1B1A18;--cizgi:#34302A;
-  --yazi:#F3EFE6;--ikincil:#A9A294;--vurgu:#E3C27A;--birincil:#E6C373;
-  --degrade:linear-gradient(135deg,#F0D48C 0%,#B98A3C 100%);
-}
-*{box-sizing:border-box}
-img{max-width:100%;height:auto}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--zemin);color:var(--yazi);font-family:Manrope,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:var(--vurgu)}
-.kap{max-width:1120px;margin:0 auto;padding:0 20px}
-header.ust{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:20px 0}
-header.ust img{height:44px;display:block}
-header.ust nav a{color:var(--ikincil);text-decoration:none;font-weight:600;font-size:15px;margin-left:22px}
-header.ust nav a:hover{color:var(--yazi)}
-.kahraman{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:48px 0 72px}
-h1{font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-.02em;margin:0 0 18px;font-weight:800}
-h1 span{background:var(--degrade);-webkit-background-clip:text;background-clip:text;color:transparent}
-.alt{font-size:19px;color:var(--ikincil);margin:0 0 28px;max-width:34em}
-.dugmeler{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px}
-.btn-ana{background:var(--degrade);color:#1A1408}
-.btn-ana:hover{filter:brightness(1.08)}
-.btn-ikinci{border:1px solid var(--cizgi);color:var(--yazi);background:var(--yuzey)}
-.qr{display:flex;gap:14px;align-items:center;margin-top:26px;color:var(--ikincil);font-size:14px}
-.qr img{width:92px;height:92px;border-radius:10px;background:#fff;padding:4px}
-.vitrin{position:relative}
-.vitrin .tv{width:100%;border-radius:16px;border:1px solid var(--cizgi);box-shadow:0 30px 80px rgba(212,175,99,.16)}
-section{padding:64px 0;border-top:1px solid var(--cizgi)}
-h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.015em;margin:0 0 10px;font-weight:800}
-.bolum-alt{color:var(--ikincil);margin:0 0 32px}
-.ozellikler{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.kart{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:16px;padding:22px}
-.kart h3{margin:10px 0 6px;font-size:17px}
-.kart p{margin:0;color:var(--ikincil);font-size:15px}
-.ikon{width:40px;height:40px;border-radius:10px;background:var(--yuzey2);display:grid;place-items:center}
-.ikon svg{width:22px;height:22px;stroke:url(#g);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.galeri{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.galeri img{width:100%;border-radius:14px;border:1px solid var(--cizgi);display:block}
-.galeri figcaption{color:var(--ikincil);font-size:14px;margin-top:8px}
-.kurulum{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.kurulum ol{margin:12px 0 0;padding-left:20px}
-.kurulum li{margin:8px 0;color:var(--ikincil)}
-.kurulum li b{color:var(--yazi)}
-.not{margin-top:18px;padding:16px 18px;border-radius:12px;background:var(--yuzey2);color:var(--ikincil);font-size:15px}
-details{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:12px;padding:16px 18px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:700}
-details p{color:var(--ikincil);margin:10px 0 0}
-.yorum{text-align:center;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:20px;padding:40px 24px}
-.yorum p{color:var(--ikincil);max-width:36em;margin:8px auto 22px}
-footer{border-top:1px solid var(--cizgi);padding:28px 0 40px;color:var(--ikincil);font-size:14px}
-footer .kap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
-footer a{color:var(--ikincil)}
-footer .sosyal a{margin-right:14px}
-@media (max-width:860px){
-  .kahraman{grid-template-columns:1fr;gap:56px;padding-top:24px}
-  .ozellikler,.galeri{grid-template-columns:1fr 1fr}
-  .kurulum{grid-template-columns:1fr}
-  header.ust nav{display:none}
-}
-@media (max-width:520px){
-  .ozellikler,.galeri{grid-template-columns:1fr}
-  .qr{display:none}
-}
-</style>
+<script src="../site.js?v=2" defer></script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6C373"/><stop offset="1" stop-color="#B98A3C"/></linearGradient></defs></svg>
-
 <div class="kap">
-  <header class="ust">
-    <img src="../img/logo.svg" alt="MTKNetwork Player">
-    <nav>
-      <a href="#ozellikler">Features</a>
-      <a href="#kurulum">Setup</a>
-      <a href="#sss">FAQ</a>
-      <a href="../" hreflang="tr" lang="tr">Türkçe</a>
-    </nav>
-  </header>
-
-  <div class="kahraman">
-    <div>
-      <h1>Smooth playback on <span>phone and TV</span></h1>
-      <p class="alt">MTKNetwork Player is a fast, clean media player for phones, tablets and Android TV. Sign in with your provider's portal (Xtream Codes) or M3U details and watch with a full TV guide.</p>
-      <div class="dugmeler">
-        <a class="btn btn-ana" href="https://play.google.com/store/apps/details?id=com.mtknetwork.player&amp;hl=en">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#1A1408" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>
-          Get it on Google Play
-        </a>
-        <a class="btn btn-ikinci" href="#kurulum">How to install on TV</a>
-      </div>
-      <div class="qr">
-        <img src="../img/qr-play.png" alt="Google Play QR code">
-        <span>Scan with your phone camera<br>to open the Play Store page.</span>
-      </div>
-    </div>
-    <div class="vitrin">
-      <img class="tv" src="img/screens.webp" alt="MTKNetwork Player on TV, tablet and phone" width="1200" height="840">
-    </div>
-  </div>
+<header class="ust">
+  <a href="./" aria-label="MTKNetwork Player home"><img src="../img/logo.svg" alt="MTKNetwork Player" width="150" height="40"></a>
+  <nav aria-label="Pages"><a href="#cihazlar">Download</a><a href="#android">Android</a><a href="#windows">Windows</a><a href="#iphone">iPhone</a><a href="../" hreflang="tr" lang="tr">Türkçe</a></nav>
+</header>
+<main>
+<div class="kahraman">
+<div><h1>One player for all your screens</h1>
+<p class="lead">MTKNetwork Player is a fast, clean media player for phones, tablets, Android TV and computers. Sign in with the portal (Xtream Codes) or M3U details from your provider and watch with a full TV guide.</p>
+<div class="dugmeler"><a class="btn" href="#cihazlar">Choose your device</a><a class="btn ikincil" href="#kurulum">How to install</a></div>
+<p class="bilgi">Free · No ads · 10 languages</p></div>
+<img class="cerceve" src="img/screens.webp" alt="MTKNetwork Player on TV, tablet and phone" width="1200" height="840">
 </div>
-
+<section id="cihazlar">
+<h2>Choose your device</h2>
+<div class="kapilar">
+<div class="card"><div class="row"><span class="ico"><img src="../img/ikon-192.png" alt="" width="52" height="52"></span><div class="txt"><h3>Android</h3><p>Phone, tablet and TV</p></div></div><p class="not metin">Easy to use with a TV remote, program reminders, team following.</p><div class="dugmeler"><a class="btn" href="https://play.google.com/store/apps/details?id=com.mtknetwork.player&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Download for Android">Download</a><a class="btn ikincil" href="#android" aria-label="Android setup">Setup</a></div></div>
+<div class="card"><div class="row"><span class="ico"><img src="../img/ikon-192.png" alt="" width="52" height="52"></span><div class="txt"><h3>Windows</h3><p>Windows 10 / 11, <span class="nb">64-bit</span><span class="nb" data-surum></span></p></div></div><p class="not metin">Keyboard shortcuts, mini window, suggestions based on what you watch.</p><div class="dugmeler"><a class="btn" href="https://github.com/infomtknetwork/MTKNetwork_Indir/releases/latest/download/MTKNetwork_Player_Kurulum.exe" aria-label="Download for Windows">Download</a><a class="btn ikincil" href="#windows" aria-label="Windows setup">Setup</a></div></div>
+<div class="card"><div class="row"><span class="ico"><img src="../img/ikon-192.png" alt="" width="52" height="52"></span><div class="txt"><h3>iPhone</h3><p><span data-iphone="once">Coming soon to the App Store</span><span data-iphone="sonra" hidden>App Store</span></p></div></div><p class="not metin">Swipe for volume and brightness, TV guide, resume where you left off.</p><div class="dugmeler"><a class="btn" data-appstore data-iphone="sonra" hidden href="https://apps.apple.com/" target="_blank" rel="noopener noreferrer" aria-label="Download for iPhone">Download</a><a class="btn ikincil" href="#iphone" aria-label="iPhone setup">Setup</a></div></div>
+</div>
+</section>
 <section id="ozellikler">
-  <div class="kap">
-    <h2>Features</h2>
-    <p class="bolum-alt">One app for phone, tablet and Android TV. Designed for easy use with a TV remote.</p>
-    <div class="ozellikler">
-      <div class="kart"><div class="ikon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 4v14"/></svg></div><h3>TV guide (EPG)</h3><p>See the schedule for every channel on one screen: what's on now and next.</p></div>
-      <div class="kart"><div class="ikon"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5M12 8v4l3 2"/></svg></div><h3>Catch-up</h3><p>On supported channels, open programs you missed straight from the guide.</p></div>
-      <div class="kart"><div class="ikon"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="13" height="10" rx="2"/><rect x="11" y="11" width="11" height="8" rx="2"/></svg></div><h3>Channel preview</h3><p>Watch a small preview while browsing the list, then switch to full screen.</p></div>
-      <div class="kart"><div class="ikon"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div><h3>Program reminders</h3><p>Get a notification before the program you want to watch starts.</p></div>
-      <div class="kart"><div class="ikon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h10"/></svg></div><h3>Audio and subtitles</h3><p>Choose the language, adjust subtitle style and shift subtitle timing forward or back.</p></div>
-      <div class="kart"><div class="ikon"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg></div><h3>Resume playback</h3><p>Movies and series remember where you left off.</p></div>
-      <div class="kart"><div class="ikon"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></div><h3>Favorites</h3><p>Your most-watched channels and titles, one press away.</p></div>
-      <div class="kart"><div class="ikon"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Parental lock</h3><p>Lock categories with a PIN or hide them completely.</p></div>
-      <div class="kart"><div class="ikon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></div><h3>Smooth playback</h3><p>Automatic switch to lower quality on weak connections, light and fast startup.</p></div>
-      <div class="kart"><div class="ikon"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13"/></svg></div><h3>Clear, powerful sound</h3><p>Dolby (AC3, E-AC3) and DTS support for balanced, clean audio in dubbed and 5.1 movies.</p></div>
-      <div class="kart"><div class="ikon"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></div><h3>Easy sharing</h3><p>Send the app to friends with one tap; on TV, just scan the QR code on screen.</p></div>
-      <div class="kart"><div class="ikon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 14h.01"/></svg></div><h3>In-app support</h3><p>Report a problem from Settings; device details are added automatically and your password is never sent.</p></div>
-    </div>
-  </div>
+<h2>What you get</h2>
+<div class="konular"><div><h3>TV guide</h3><p>Every channel's schedule on one screen. See what's on now and next.</p></div><div><h3>Resume playback</h3><p>Movies and series remember where you left off.</p></div><div><h3>Catch-up</h3><p>If your provider supports it, open programs you missed straight from the guide.</p></div><div><h3>Audio and subtitles</h3><p>Choose the audio language and subtitles, and shift subtitle timing.</p></div><div><h3>Favorites and search</h3><p>Keep what you watch most close at hand. Find channels, movies and series by name.</p></div><div><h3>Parental lock</h3><p>Lock categories with a PIN or hide them completely.</p></div><div><h3>Automatic quality</h3><p>On a weak connection, it switches to a lower quality version of the same channel.</p></div><div><h3>Your details stay with you</h3><p>Your account, favorites and history are stored only on your device.</p></div></div>
 </section>
-
-<section>
-  <div class="kap">
-    <h2>Screenshots</h2>
-    <p class="bolum-alt">Screenshots use sample content.</p>
-    <div class="galeri">
-      <figure style="margin:0"><img src="img/banner-every-screen.webp" alt="One player for every screen" loading="lazy" width="1280" height="720"><figcaption>One player for every screen</figcaption></figure>
-      <figure style="margin:0"><img src="img/banner-features.webp" alt="Everything you need in one player" loading="lazy" width="1280" height="720"><figcaption>Everything you need in one player</figcaption></figure>
-      <figure style="margin:0"><img src="img/banner-free.webp" alt="Free, no ads, no subscription" loading="lazy" width="1280" height="720"><figcaption>Free, no ads, no subscription</figcaption></figure>
-      <figure style="margin:0"><img src="img/feature-reminder.webp" alt="Program reminders" loading="lazy" width="1280" height="720"><figcaption>Program reminders</figcaption></figure>
-      <figure style="margin:0"><img src="img/feature-channels.webp" alt="Fast channel list" loading="lazy" width="1280" height="720"><figcaption>Fast channel list</figcaption></figure>
-      <figure style="margin:0"><img src="img/feature-favorites.webp" alt="Favorites" loading="lazy" width="1280" height="720"><figcaption>Favorites</figcaption></figure>
-      <figure style="margin:0"><img src="img/feature-tabs.webp" alt="Live TV, Movies and Series" loading="lazy" width="1280" height="720"><figcaption>Live TV, Movies and Series</figcaption></figure>
-      <figure style="margin:0"><img src="img/feature-guide.webp" alt="Full TV guide" loading="lazy" width="1280" height="720"><figcaption>Full TV guide</figcaption></figure>
-      <figure style="margin:0"><img src="img/feature-epg.webp" alt="Now & next (EPG)" loading="lazy" width="1280" height="720"><figcaption>Now & next (EPG)</figcaption></figure>
-    </div>
-  </div>
+<section id="ekranlar">
+<h2>Screenshots</h2>
+<p class="soluk">Android screens, shown with sample content.</p>
+<div class="ekranlar yatay" tabindex="0" role="group" aria-label="Screenshots"><figure><img src="img/feature-channels.webp" alt="Channel list" width="1280" height="720" loading="lazy"><figcaption>Channel list</figcaption></figure><figure><img src="img/feature-guide.webp" alt="TV guide" width="1280" height="720" loading="lazy"><figcaption>TV guide</figcaption></figure><figure><img src="img/feature-tabs.webp" alt="Live TV, movies and series" width="1280" height="720" loading="lazy"><figcaption>Live TV, movies and series</figcaption></figure><figure><img src="img/feature-reminder.webp" alt="Program reminders" width="1280" height="720" loading="lazy"><figcaption>Program reminders</figcaption></figure><figure><img src="img/feature-favorites.webp" alt="Favorites" width="1280" height="720" loading="lazy"><figcaption>Favorites</figcaption></figure><figure><img src="img/feature-epg.webp" alt="Now and next" width="1280" height="720" loading="lazy"><figcaption>Now and next</figcaption></figure></div>
 </section>
-
+<section id="karsilastirma">
+<h2>What works on which device?</h2>
+<div class="kaydir"><table><thead><tr><th scope="col">Feature</th><th scope="col">Android</th><th scope="col">Windows</th><th scope="col">iPhone</th></tr></thead><tbody>
+<tr><th scope="row">Live TV, movies and series</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">TV guide and catch-up</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Use on a television</th><td>Android TV, Google TV</td><td>No</td><td>No</td></tr>
+<tr><th scope="row">Program reminders</th><td>Even when the app is closed</td><td>While the app is open</td><td>While the app is open</td></tr>
+<tr><th scope="row">Match and team following</th><td>Yes</td><td>Yes</td><td>Not in the first version</td></tr>
+<tr><th scope="row">Suggestions based on viewing</th><td>No</td><td>Yes</td><td>No</td></tr>
+<tr><th scope="row">Keyboard shortcuts</th><td>No</td><td>Yes</td><td>No</td></tr>
+<tr><th scope="row">Parental lock and large text</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+</tbody></table></div>
+</section>
 <section id="kurulum">
-  <div class="kap">
-    <h2>Setup</h2>
-    <p class="bolum-alt">Ready in two minutes.</p>
-    <div class="kurulum">
-      <div class="kart">
-        <h3>Android TV / Google TV</h3>
-        <ol>
-          <li>Open the <b>Google Play Store</b> on your TV.</li>
-          <li>Search for <b>MTKNetwork Player</b> and press <b>Install</b>.</li>
-          <li>Easy way: open the <a href="https://play.google.com/store/apps/details?id=com.mtknetwork.player&amp;hl=en">Play Store page</a> on your phone or computer, press <b>Install</b> and choose your TV; the app installs on the TV automatically.</li>
-          <li>Open the app and enter your <b>portal</b> or <b>M3U</b> details.</li>
-        </ol>
-      </div>
-      <div class="kart">
-        <h3>Phone / Tablet</h3>
-        <ol>
-          <li>Tap <b>Get it on Google Play</b> above or scan the QR code.</li>
-          <li>Tap <b>Install</b>.</li>
-          <li>Open the app and enter your <b>portal</b> or <b>M3U</b> details.</li>
-          <li>Your channels, movies and series are ready.</li>
-        </ol>
-      </div>
-    </div>
-    <div class="not">MTKNetwork Player is a player only. It does not include any channels or content. You get your sign-in details from your own service provider.</div>
-  </div>
+<h2>How to install</h2>
+<div class="adimlar">
+<div class="card" id="android"><h3>Android phone and tablet</h3><ol><li>Open the <a href="https://play.google.com/store/apps/details?id=com.mtknetwork.player&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Play page</a> and tap Install.</li><li>When it finishes, tap Open.</li></ol>
+<h3 class="ara">Android TV and Google TV</h3><ol><li>Open the Google Play Store on your TV.</li><li>Search for <strong>MTKNetwork Player</strong> and pick the app with the gold MTK logo.</li><li>Press Install, then Open.</li></ol>
+<p class="ipucu">Needs Android 8.0 or newer. You can also open the Google Play page on your phone and choose your TV from the arrow next to Install. Both devices must use the same Google account.</p></div>
+<div class="card" id="windows"><h3>Windows</h3><ol><li><a href="https://github.com/infomtknetwork/MTKNetwork_Indir/releases/latest/download/MTKNetwork_Player_Kurulum.exe">Download the setup file</a> (70&nbsp;MB) and open it.</li><li>If Windows shows an "unknown publisher" warning, choose <strong>More info &gt; Run anyway</strong>. Do this only if you downloaded the file from this site.</li><li>Choose your language, then press Next and Install.</li><li>When it finishes, open the app. The first start can take about 10 seconds.</li></ol>
+<p class="ipucu">Needs 64-bit Windows 10 or 11. The warning appears because the app is new and not digitally signed yet.</p></div>
+<div class="card" id="iphone"><h3>iPhone</h3><p class="soluk ara" data-iphone="once">The app is being reviewed by Apple. These steps will work once it is on the App Store.</p><ol><li>Open the App Store and search for <strong>MTKNetwork Player</strong>.</li><li>Tap Get on the app with the gold MTK logo.</li><li>Tap Open. On your Home Screen it is named <strong>MTKNetwork</strong>.</li></ol>
+<p class="ipucu">Needs iOS 15 or newer. The first version is for iPhone only and is not available on the App Store in European Union countries.</p></div>
+<div class="card" id="giris"><h3>Signing in</h3><ol><li>To sign in with a username and password, choose the portal option and enter the server address, username and password from your provider. Include the http at the start and the number at the end of the address.</li><li>To sign in with a link, choose the M3U option and paste the whole link.</li></ol>
+<p class="ipucu">Copy and paste your details to avoid typing mistakes. Make sure there is no space before or after them.</p></div>
+</div>
 </section>
-
+<section id="kisayollar">
+<h2>Windows keyboard shortcuts</h2>
+<p class="soluk">Press F1 in the app to see the full list.</p>
+<div class="adimlar"><table><tbody><tr><th scope="row"><kbd>↑</kbd> <kbd>↓</kbd></th><td>Channel in live TV, volume in movies</td></tr><tr><th scope="row"><kbd>←</kbd> <kbd>→</kbd></th><td>Volume in live TV, seek in movies</td></tr><tr><th scope="row"><kbd>Space</kbd></th><td>Play / pause</td></tr><tr><th scope="row"><kbd>F</kbd></th><td>Full screen</td></tr><tr><th scope="row"><kbd>K</kbd></th><td>Mini window</td></tr><tr><th scope="row"><kbd>M</kbd></th><td>Mute / unmute</td></tr></tbody></table>
+<table><tbody><tr><th scope="row"><kbd>S</kbd></th><td>Audio and subtitles</td></tr><tr><th scope="row"><kbd>C</kbd></th><td>Channel list</td></tr><tr><th scope="row"><kbd>E</kbd></th><td>Program schedule</td></tr><tr><th scope="row"><kbd>N</kbd></th><td>Next episode</td></tr><tr><th scope="row"><kbd>I</kbd></th><td>Stream info</td></tr><tr><th scope="row"><kbd>Esc</kbd></th><td>Back</td></tr></tbody></table></div>
+</section>
 <section id="sss">
-  <div class="kap">
-    <h2>Frequently asked questions</h2>
-    <p class="bolum-alt">&nbsp;</p>
-    <details><summary>Is the app free?</summary><p>Yes, it is a free download on Google Play.</p></details>
-    <details><summary>Which devices are supported?</summary><p>Phones and tablets with Android 8.0 or newer, plus Android TV and Google TV devices.</p></details>
-    <details><summary>Does the app include channels?</summary><p>No. The app is a player and works with the portal (Xtream Codes) or M3U details from your own provider.</p></details>
-    <details><summary>How do I share the app with a friend?</summary><p>In the app, tap <b>Settings → Share app</b>. On TV, scan the QR code in <b>Settings → Share and rate</b> with your phone.</p></details>
-    <details><summary>A movie plays but there is no sound or it is very quiet?</summary><p>Update the app to the latest version on Google Play. Newer versions support Dolby and DTS audio; if a movie has several audio languages, pick one from the audio menu in the player.</p></details>
-    <details><summary>What if I have a problem?</summary><p>Write to us from <b>Settings → Contact and legal → Report a bug</b> in the app, or email <a href="mailto:info.mtknetwork@gmail.com">info.mtknetwork@gmail.com</a>.</p></details>
-  </div>
+<h2>Frequently asked questions</h2>
+<div class="sss"><details><summary>Is the app free?</summary><p>Yes. There are no ads and no subscription.</p></details><details><summary>Does the app include channels or movies?</summary><p>No. The app comes empty and only plays the account or list you enter. We do not sell content or accounts.</p></details><details><summary>Which televisions does it work on?</summary><p>TVs, boxes and sticks with Android TV or Google TV. It cannot be installed on Samsung (Tizen) or LG (webOS) TVs.</p></details><details><summary>Can I use the same account on more than one device?</summary><p>You can sign in on each device. Your provider decides how many can watch at the same time.</p></details><details><summary>I can't sign in. What should I do?</summary><p>Copy and paste your details, and check that capital and small letters match. If it still fails, ask the provider who gave you the details.</p></details><details><summary>A movie plays but there is no sound</summary><p>Update the app to the latest version. If the movie has more than one audio track, pick another one from the audio and subtitles button in the player.</p></details><details><summary>How do I report a problem?</summary><p>Use Report a bug in the app settings, or write to <a href="mailto:info.mtknetwork@gmail.com">info.mtknetwork@gmail.com</a>. Please do not include your password.</p></details></div>
+<div class="card yorum"><h3>Your opinion matters</h3><p>If you have used the app, tell us on Google Play what you liked, what you did not and what is missing. We improve the app based on these reviews.</p><a class="btn ikincil" href="https://play.google.com/store/apps/details?id=com.mtknetwork.player&amp;hl=en" target="_blank" rel="noopener noreferrer">Write a review on Google Play</a></div>
 </section>
-
-<section>
-  <div class="kap">
-    <div class="yorum">
-      <h2>Enjoying the app?</h2>
-      <p>A rating and a short review on Google Play helps more people find the app.</p>
-      <a class="btn btn-ana" href="https://play.google.com/store/apps/details?id=com.mtknetwork.player&amp;hl=en">Rate on Google Play</a>
-    </div>
-  </div>
-</section>
-
+</main>
 <footer>
-  <div class="kap">
-    <span>© 2026 MTKNetwork · <a href="mailto:info.mtknetwork@gmail.com">info.mtknetwork@gmail.com</a></span>
-    <span><a href="https://sites.google.com/view/mtknetworkplayer/gizlilik-politikası">Privacy policy</a> · <a href="https://sites.google.com/view/mtknetworkplayer">Legal</a></span>
-    <span class="sosyal">Follow us: <a href="https://www.instagram.com/mtknetworkapps/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@mtknetwork" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@mtknetworkapps" target="_blank" rel="noopener">YouTube</a></span>
-  </div>
+  <nav aria-label="Support and legal">
+    <a href="mailto:info.mtknetwork@gmail.com">info.mtknetwork@gmail.com</a>
+    <a href="https://www.instagram.com/mtknetworkapps/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="https://www.tiktok.com/@mtknetwork" target="_blank" rel="noopener noreferrer">TikTok</a>
+    <a href="https://www.youtube.com/@mtknetworkapps" target="_blank" rel="noopener noreferrer">YouTube</a>
+    <a href="https://sites.google.com/view/mtknetworkplayer/gizlilik-politikası" target="_blank" rel="noopener noreferrer">Privacy policy</a>
+    <a href="https://sites.google.com/view/mtknetworkplayer" target="_blank" rel="noopener noreferrer">Legal</a>
+  </nav>
+  <p>MTKNetwork Player is a player only; it does not provide or sell channels, movies or streams. This site uses no cookies.</p>
+  <p>© 2027 MTKNetwork</p>
 </footer>
+</div>
 </body>
 </html>
